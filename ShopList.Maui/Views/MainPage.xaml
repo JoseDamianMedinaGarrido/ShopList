@@ -24,6 +24,14 @@
                         Padding = "8">
                         <Grid
                             ColumnDefinitions="3*,*,Auto">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding 
+                                    Path=BindingContext.ShowItemDetailFormCommand,
+                                    Source={RelativeSource Mode=FindAncestor,
+                                    AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding}"/>
+                            </Grid.GestureRecognizers>
                             <Label
                                 VerticalOptions="Center"
                                 Grid.Column="0"
